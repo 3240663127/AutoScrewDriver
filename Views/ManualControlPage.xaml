@@ -1,0 +1,240 @@
+﻿<Page x:Class="AutoScrewDriver.Views.ManualControlPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="手动控制"
+      Background="#F5F7FA">
+
+    <ScrollViewer>
+        <StackPanel Margin="20">
+            <!-- 页面标题 -->
+            <Border CornerRadius="10" Padding="20" Margin="0,0,0,20">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#3498DB" Offset="0"/>
+                        <GradientStop Color="#2980B9" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="🖐️" FontSize="40" FontFamily="Segoe UI Symbol" Foreground="White" Margin="0,0,20,0" VerticalAlignment="Center"/>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="手动控制" FontSize="28" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock Text="Manual Control Mode" FontSize="14" Foreground="#E0E0E0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- 模式提示 -->
+            <Border Background="#FFF3E0" CornerRadius="10" Padding="15" Margin="0,0,0,20">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding PlcData.ManualTipsIcon}" FontSize="24" FontFamily="Segoe UI Symbol" Foreground="{Binding PlcData.ManualTipsIconColor}" Margin="0,0,15,0"/>
+                    <TextBlock Text="{Binding PlcData.ManualTipsText}" FontSize="16" Foreground="#2D3E50" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 夹具控制 -->
+            <Border Background="White" CornerRadius="10" Padding="20" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="夹具控制" FontSize="20" FontWeight="Bold" Foreground="#2D3E50" Margin="0,0,0,15"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- 夹具夹紧 -->
+                        <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                            <Button Width="180" Height="70" Margin="5" 
+                                    Background="#27AE60" Foreground="White" BorderThickness="0"
+                                    Cursor="Hand" Command="{Binding OpFixtureVMCommand}" CommandParameter="1">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <TextBlock Text="🔒" FontSize="24" FontFamily="Segoe UI Symbol" Margin="0,0,10,0"/>
+                                    <TextBlock Text="夹具夹紧" FontSize="16"/>
+                                </StackPanel>
+                            </Button>
+                            <Border Background="{Binding PlcData.FixtureStatusColor}" CornerRadius="15" Padding="10,5" Margin="10" HorizontalAlignment="Center">
+                                <TextBlock Text="{Binding PlcData.FixtureStatusText, StringFormat=当前状态: 已{0}}" Foreground="White" FontSize="12"/>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- 夹具松开 -->
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                            <Button Width="180" Height="70" Margin="5" 
+                                    Background="#E74C3C" Foreground="White" BorderThickness="0"
+                                    Cursor="Hand" Command="{Binding OpFixtureVMCommand}" CommandParameter="0">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <TextBlock Text="🔓" FontSize="24" FontFamily="Segoe UI Symbol" Margin="0,0,10,0"/>
+                                    <TextBlock Text="夹具松开" FontSize="16"/>
+                                </StackPanel>
+                            </Button>
+                            <TextBlock Text="点击松开夹具" Foreground="#7F8C8D" FontSize="12" HorizontalAlignment="Center" Margin="5"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 电批控制 -->
+            <Border Background="White" CornerRadius="10" Padding="20" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="电批控制" FontSize="20" FontWeight="Bold" Foreground="#2D3E50" Margin="0,0,0,15"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- 按钮区域 -->
+                        <StackPanel Grid.Column="0">
+                            <Button Width="180" Height="70" Margin="5,5,5,10" 
+                                    Background="#3498DB" Foreground="White" BorderThickness="0"
+                                    Cursor="Hand">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <TextBlock Text="⬆️" FontSize="24" FontFamily="Segoe UI Symbol" Margin="0,0,10,0"/>
+                                    <TextBlock Text="电批上升" FontSize="16"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Width="180" Height="70" Margin="5" 
+                                    Background="#3498DB" Foreground="White" BorderThickness="0"
+                                    Cursor="Hand">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <TextBlock Text="⬇️" FontSize="24" FontFamily="Segoe UI Symbol" Margin="0,0,10,0"/>
+                                    <TextBlock Text="电批下降" FontSize="16"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+
+                        <!-- 状态显示区域 -->
+                        <Border Grid.Column="1" Background="#F8F9FA" CornerRadius="10" Padding="20" VerticalAlignment="Center">
+                            <StackPanel>
+                                <TextBlock Text="当前位置" FontSize="14" Foreground="#7F8C8D" Margin="0,0,0,5"/>
+                                <TextBlock Text="{Binding PlcData.ScrewdriverStatusText}" FontSize="24" FontWeight="Bold" Foreground="#27AE60" Margin="0,5"/>
+
+                                <TextBlock Text="位置指示" FontSize="12" Foreground="#7F8C8D" Margin="0,10,0,5"/>
+                                <ProgressBar Value="{Binding PlcData.DepthRate}" Height="8" Foreground="#27AE60" Background="#E9ECEF" Margin="0,5"/>
+
+                                <Grid Margin="0,10,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="当前深度:" FontSize="12" Foreground="#7F8C8D"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding PlcData.Depth, StringFormat={}{0:F2} mm}" FontSize="12" FontWeight="Bold" Foreground="#2D3E50" HorizontalAlignment="Right"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 系统控制 -->
+            <Border Background="White" CornerRadius="10" Padding="20" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="系统控制" FontSize="20" FontWeight="Bold" Foreground="#2D3E50" Margin="0,0,0,15"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- 启动 -->
+                        <Button Grid.Column="0" Width="140" Height="60" Margin="5" 
+                                Background="#27AE60" Foreground="White" BorderThickness="0"
+                                Cursor="Hand" Command="{Binding StartCommand}">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="▶️" FontSize="20" FontFamily="Segoe UI Symbol" Margin="0,0,8,0"/>
+                                <TextBlock Text="启动" FontSize="16"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- 暂停 -->
+                        <Button Grid.Column="1" Width="140" Height="60" Margin="5" 
+                                Background="#F39C12" Foreground="White" BorderThickness="0"
+                                Cursor="Hand" Command="{Binding PauseCommand}">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="⏸️" FontSize="20" FontFamily="Segoe UI Symbol" Margin="0,0,8,0"/>
+                                <TextBlock Text="暂停" FontSize="16"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- 急停复位 -->
+                        <Button Grid.Column="2" Width="140" Height="60" Margin="5" 
+                                Background="#3498DB" Foreground="White" BorderThickness="0"
+                                Cursor="Hand" Command="{Binding StopResetCommand}">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="🔄" FontSize="20" FontFamily="Segoe UI Symbol" Margin="0,0,8,0"/>
+                                <TextBlock Text="急停复位" FontSize="16"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <!-- 急停按钮 -->
+                    <Button Height="80" Margin="5,15,5,5" Background="#E74C3C" Foreground="White" 
+                            FontSize="20" FontWeight="Bold" BorderThickness="0" Cursor="Hand" Command="{Binding StopCommand}">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <TextBlock Text="⛔" FontSize="30" FontFamily="Segoe UI Symbol" Margin="0,0,15,0"/>
+                            <TextBlock Text="急 停" FontSize="24"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <!-- IO监控 -->
+            <Border Background="White" CornerRadius="10" Padding="20">
+                <StackPanel>
+                    <TextBlock Text="IO监控" FontSize="20" FontWeight="Bold" Foreground="#2D3E50" Margin="0,0,0,15"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- 左侧IO -->
+                        <StackPanel Grid.Column="0">
+                            <Border Background="#F8F9FA" CornerRadius="5" Padding="10" Margin="5">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="40"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="夹具夹紧信号" VerticalAlignment="Center" />
+                                    <Border Grid.Column="1" Background="{Binding PlcData.FixtureStatusColor}" CornerRadius="3" Width="30" Height="30">
+                                        <TextBlock Text="{Binding PlcData.ManualFixtureStatus}" Foreground="White" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <Border Background="#F8F9FA" CornerRadius="5" Padding="10" Margin="5">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="40"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="电批上限位" VerticalAlignment="Center"/>
+                                    <Border Grid.Column="1" Background="{Binding PlcData.ScrewdriverTopStatusColor}" CornerRadius="3" Width="30" Height="30">
+                                        <TextBlock Text="{Binding PlcData.ScrewdriverTopStatus}" Foreground="White" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <Border Background="#F8F9FA" CornerRadius="5" Padding="10" Margin="5">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="40"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="电批下限位" VerticalAlignment="Center"/>
+                                    <Border Grid.Column="1" Background="{Binding PlcData.ScrewdriverBottomStatusColor}" CornerRadius="3" Width="30" Height="30">
+                                        <TextBlock Text="{Binding PlcData.ScrewdriverBottomStatus}" Foreground="White" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

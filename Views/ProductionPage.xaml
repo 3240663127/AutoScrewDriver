@@ -1,0 +1,174 @@
+﻿<Page x:Class="AutoScrewDriver.Views.ProductionPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+      xmlns:lvcCore="clr-namespace:LiveChartsCore;assembly=LiveChartsCore"
+      Title="产量统计"
+      Background="#F5F7FA">
+
+    <ScrollViewer>
+        <StackPanel Margin="20">
+            <!-- 页面标题 -->
+            <Border CornerRadius="10" Padding="20" Margin="0,0,0,20" Background="White">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="#F39C12" CornerRadius="8" Width="50" Height="50">
+                        <TextBlock Text="📊" FontSize="30" Foreground="White" FontFamily="Segoe UI Symbol"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" Margin="15,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="产量统计" FontSize="24" FontWeight="Bold" Foreground="#2D3E50"/>
+                        <TextBlock Text="{Binding CurrentDate, StringFormat='今日日期: {0:yyyy-MM-dd}'}" 
+                                   FontSize="12" Foreground="#7F8C8D" Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <Button Grid.Column="2" Content="刷新" 
+                            Command="{Binding RefreshCommand}"
+                            Background="#3498DB" 
+                            Foreground="White" 
+                            BorderThickness="0" 
+                            Padding="15,8" 
+                            Cursor="Hand">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- 产量概览卡片 -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 今日产量 -->
+                <Border Grid.Column="0" Background="White" CornerRadius="10" Padding="20" Margin="5">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📈" FontSize="20" FontFamily="Segoe UI Symbol" Foreground="#F39C12" Margin="0,0,5,0"/>
+                            <TextBlock Text="今日产量" FontSize="14" Foreground="#7F8C8D"/>
+                        </StackPanel>
+                        <TextBlock Text="250000" 
+                                   FontSize="36" FontWeight="Bold" Foreground="#2D3E50" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 累计产量 -->
+                <Border Grid.Column="1" Background="White" CornerRadius="10" Padding="20" Margin="5">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📊" FontSize="20" FontFamily="Segoe UI Symbol" Foreground="#3498DB" Margin="0,0,5,0"/>
+                            <TextBlock Text="累计产量" FontSize="14" Foreground="#7F8C8D"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding PlcData.TotalProduction}" 
+                                   FontSize="36" FontWeight="Bold" Foreground="#2D3E50" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 总良品 -->
+                <Border Grid.Column="2" Background="White" CornerRadius="10" Padding="20" Margin="5">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="✅" FontSize="20" FontFamily="Segoe UI Symbol" Foreground="#27AE60" Margin="0,0,5,0"/>
+                            <TextBlock Text="总良品" FontSize="14" Foreground="#7F8C8D"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding PlcData.GoodProduction}" 
+                                   FontSize="36" FontWeight="Bold" Foreground="#27AE60" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 总不良品 -->
+                <Border Grid.Column="3" Background="White" CornerRadius="10" Padding="20" Margin="5">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="❌" FontSize="20" FontFamily="Segoe UI Symbol" Foreground="#E74C3C" Margin="0,0,5,0"/>
+                            <TextBlock Text="总不良品" FontSize="14" Foreground="#7F8C8D"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding PlcData.BadProduction}" 
+                                   FontSize="36" FontWeight="Bold" Foreground="#E74C3C" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- 产量趋势图表 -->
+            <Border Background="White" CornerRadius="10" Padding="20">
+                <StackPanel>
+                    <!-- 标题和图例 -->
+                    <Grid Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Orientation="Horizontal">
+                            <Border Background="#3498DB" CornerRadius="4" Width="4" Height="20" Margin="0,0,10,0"/>
+                            <TextBlock Text="产量趋势分析" FontSize="18" FontWeight="Bold" Foreground="#2D3E50"/>
+                        </StackPanel>
+
+                        <!-- 图例 -->
+                        <StackPanel Grid.Column="2" Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,15,0">
+                                <Border Background="#3498DB" Width="12" Height="12" CornerRadius="2" Margin="0,0,5,0"/>
+                                <TextBlock Text="日产量" FontSize="11" Foreground="#7F8C8D"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,15,0">
+                                <Border Background="#27AE60" Width="12" Height="3" CornerRadius="1" Margin="0,5,5,0"/>
+                                <TextBlock Text="良品率" FontSize="11" Foreground="#7F8C8D"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Background="#E74C3C" Width="12" Height="3" CornerRadius="1" Margin="0,5,5,0"/>
+                                <TextBlock Text="不良率" FontSize="11" Foreground="#7F8C8D"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- LiveCharts2 图表 -->
+                    <lvc:CartesianChart Height="350" 
+                                        Series="{Binding Series}" 
+                                        XAxes="{Binding XAxes}" 
+                                        YAxes="{Binding YAxes}" />
+
+
+                    <!-- 底部统计 -->
+                    <Grid Margin="0,15,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Center">
+                            <TextBlock Text="最高日产量:" FontSize="11" Foreground="#7F8C8D"/>
+                            <TextBlock Text="{Binding MaxDailyProduction, StringFormat=' {0:N0}'}" 
+                                       FontSize="12" FontWeight="Bold" Foreground="#F39C12" Margin="5,0,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                            <TextBlock Text="最高良品率:" FontSize="11" Foreground="#7F8C8D"/>
+                            <TextBlock Text="{Binding MaxGoodRate, StringFormat=' {0:F1}%'}" 
+                                       FontSize="12" FontWeight="Bold" Foreground="#27AE60" Margin="5,0,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Center">
+                            <TextBlock Text="最低不良率:" FontSize="11" Foreground="#7F8C8D"/>
+                            <TextBlock Text="{Binding MinBadRate, StringFormat=' {0:F1}%'}" 
+                                       FontSize="12" FontWeight="Bold" Foreground="#E74C3C" Margin="5,0,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
